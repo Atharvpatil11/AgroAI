@@ -1,0 +1,9 @@
+@import "tailwindcss";
+
+@theme {
+  --color-agro-green: #2d6a4f;
+  --color-agro-light: #40916c;
+  --color-agro-dark: #1b4332;
+  --color-agro-bg: #f4fcf7;
+  --color-agro-accent: #ff9f1c;
+}
