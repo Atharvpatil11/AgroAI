@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { ShoppingCart } from 'lucide-react';
+import { formatPrice } from '../../utils/formatters';
 
 export default function FeaturedProducts() {
   const [products, setProducts] = useState([]);
@@ -48,7 +49,7 @@ export default function FeaturedProducts() {
               <div className="p-5 flex flex-col flex-grow">
                 <h3 className="text-lg font-bold text-gray-900 mb-2 group-hover:text-agro-green transition-colors line-clamp-2">{product.title}</h3>
                 <div className="mt-auto flex items-center justify-between pt-4 border-t border-gray-100">
-                  <span className="text-xl font-extrabold text-agro-dark">${product.price.toFixed(2)}</span>
+                  <span className="text-xl font-extrabold text-agro-dark">{formatPrice(product.price)}</span>
                   <button className="bg-gray-50 hover:bg-agro-green text-gray-700 hover:text-white h-10 w-10 rounded-xl flex items-center justify-center transition-colors">
                     <ShoppingCart className="h-5 w-5" />
                   </button>

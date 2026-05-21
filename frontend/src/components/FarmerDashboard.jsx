@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { formatPrice } from '../utils/formatters';
 
 export default function FarmerDashboard() {
   const [products, setProducts] = useState([]);
@@ -75,7 +76,7 @@ export default function FarmerDashboard() {
                 <input required type="text" className="form-input" value={category} onChange={e => setCategory(e.target.value)} placeholder="e.g. Vegetables" />
               </div>
               <div className="form-group">
-                <label className="form-label">Price ($)</label>
+                <label className="form-label">Price (₹)</label>
                 <input required type="number" step="0.01" className="form-input" value={price} onChange={e => setPrice(e.target.value)} placeholder="0.00" />
               </div>
               <div className="form-group">
@@ -102,7 +103,7 @@ export default function FarmerDashboard() {
                   <img src={product.imageUrl || 'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&q=80&w=800'} alt={product.title} className="product-image" style={{ height: '140px' }} />
                   <div className="product-content">
                     <h3 className="product-title" style={{ fontSize: '1.1rem' }}>{product.title}</h3>
-                    <p className="product-price" style={{ fontSize: '1.2rem', marginBottom: '1rem' }}>${product.price.toFixed(2)}</p>
+                    <p className="product-price" style={{ fontSize: '1.2rem', marginBottom: '1rem' }}>{formatPrice(product.price)}</p>
                     <button className="delete-btn" onClick={() => handleDelete(product.id)}>Remove</button>
                   </div>
                 </div>

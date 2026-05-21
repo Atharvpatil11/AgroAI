@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { formatPrice } from '../utils/formatters';
 
 export default function Home() {
   const [products, setProducts] = useState([]);
@@ -48,7 +49,7 @@ export default function Home() {
                   <h3 className="product-title">{product.title}</h3>
                   <p className="product-desc">{product.description}</p>
                   <div className="product-footer">
-                    <span className="product-price">${product.price.toFixed(2)}</span>
+                    <span className="product-price">{formatPrice(product.price)}</span>
                     <button className="buy-btn">Buy Now</button>
                   </div>
                 </div>

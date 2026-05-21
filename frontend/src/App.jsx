@@ -3,18 +3,15 @@ import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import Home from './pages/Home';
 import Login from './pages/Login';
-
-function Register() {
-  return <div className="min-h-[70vh] flex flex-col items-center justify-center bg-gray-50"><h1 className="text-4xl font-extrabold text-agro-green mb-4">Register</h1><p className="text-gray-500 text-lg">Full registration page coming soon.</p></div>;
-}
-
-function Products() {
-  return <div className="min-h-[70vh] flex flex-col items-center justify-center bg-gray-50"><h1 className="text-4xl font-extrabold text-agro-green mb-4">All Products</h1><p className="text-gray-500 text-lg">Full products page coming soon.</p></div>;
-}
-
-function Farmers() {
-  return <div className="min-h-[70vh] flex flex-col items-center justify-center bg-gray-50"><h1 className="text-4xl font-extrabold text-agro-green mb-4">Our Farmers</h1><p className="text-gray-500 text-lg">Full farmers directory coming soon.</p></div>;
-}
+import Register from './pages/Register';
+import Products from './pages/Products';
+import ProductDetails from './pages/ProductDetails';
+import Cart from './pages/Cart';
+import Checkout from './pages/Checkout';
+import AdminDashboard from './pages/AdminDashboard';
+import FarmerDashboard from './pages/FarmerDashboard';
+import Profile from './pages/Profile';
+import AddProduct from './pages/AddProduct';
 
 function App() {
   return (
@@ -25,9 +22,18 @@ function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/products" element={<Products />} />
-            <Route path="/farmers" element={<Farmers />} />
+            <Route path="/product/:id" element={<ProductDetails />} />
+            <Route path="/cart" element={<Cart />} />
+            <Route path="/checkout" element={<Checkout />} />
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
+            <Route path="/profile" element={<Profile />} />
+            <Route path="/farmers" element={<div className="p-20 text-center">Farmers Directory Coming Soon</div>} />
+            
+            {/* Dashboard Routes */}
+            <Route path="/dashboard/admin" element={<AdminDashboard />} />
+            <Route path="/dashboard/farmer" element={<FarmerDashboard />} />
+            <Route path="/dashboard/farmer/add-product" element={<AddProduct />} />
           </Routes>
         </main>
         <Footer />

@@ -18,12 +18,14 @@ export default function Login() {
     try {
       // API call to the Spring Boot backend
       const user = await login({ email: data.email, password: data.password });
-      console.log('Logged in user:', user);
+      
+      // Store user info in localStorage for persistence
+      localStorage.setItem('user', JSON.stringify(user));
       
       // Simulating a small delay to show off the smooth loading state
       setTimeout(() => {
         setIsLoading(false);
-        navigate('/'); // Redirect to Home
+        window.location.href = '/'; // Using window.location to force a navbar refresh
       }, 800);
       
     } catch (error) {
